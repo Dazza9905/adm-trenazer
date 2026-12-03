@@ -93,3 +93,56 @@ for (const width of [390, 1366]) {
     ).toBeTruthy();
   });
 }
+
+test("Malý ťahák má krokovú vizualizáciu so spodnou navigáciou pre moduly", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await page.goto("/cv8/fleuryho-algoritmus/easy/12345678");
+  await page.locator(".theory summary").click();
+
+  const viz = page.locator('[data-cheat-viz="fleury"]');
+  await expect(viz).toBeVisible();
+  await expect(viz).toHaveAttribute("data-step-index", "0");
+  await expect(viz.locator(".cheat-phase-pill")).toHaveText("Štart");
+
+  // Verify navigation buttons sit at the bottom (below SVG stage and explanation)
+  const stageBox = await viz.locator(".cheat-viz-stage").boundingBox();
+  const explainBox = await viz.locator(".cheat-viz-explain").boundingBox();
+  const navBox = await viz.locator(".cheat-viz-nav").boundingBox();
+  expect(navBox.y).toBeGreaterThanOrEqual(explainBox.y + explainBox.height - 1);
+  expect(explainBox.y).toBeGreaterThanOrEqual(stageBox.y + stageBox.height - 1);
+
+  const prevBtn = viz.getByRole("button", { name: "Predchádzajúci krok" });
+  const nextBtn = viz.locator("[data-cheat-next]");
+  await expect(prevBtn).toBeDisabled();
+
+  // Step through: Štart -> V cykle -> Ďalej -> Koniec
+  await nextBtn.click();
+  await expect(viz).toHaveAttribute("data-step-index", "1");
+  await expect(viz.locator(".cheat-phase-pill")).toHaveText("V cykle");
+  await expect(prevBtn).toBeEnabled();
+
+  await nextBtn.click();
+  await expect(viz).toHaveAttribute("data-step-index", "2");
+  await expect(viz.locator(".cheat-phase-pill")).toHaveText("Ďalej");
+
+  await nextBtn.click();
+  await expect(viz).toHaveAttribute("data-step-index", "3");
+  await expect(viz.locator(".cheat-phase-pill")).toHaveText("Koniec");
+  await expect(nextBtn).toContainText("Od začiatku");
+
+  // Loop back to start via primary step button, then advance to step 2
+  await nextBtn.click();
+  await expect(viz).toHaveAttribute("data-step-index", "0");
+  await nextBtn.click();
+  await expect(viz).toHaveAttribute("data-step-index", "1");
+
+  // Switch to another module while drawer is open and verify reset & tailored visualization
+  await page.locator('[data-module="dijkstra10"]').click();
+  const djViz = page.locator('[data-cheat-viz="dijkstra10"]');
+  await expect(djViz).toBeVisible();
+  await expect(djViz).toHaveAttribute("data-step-index", "0");
+  await djViz.locator("[data-cheat-next]").click();
+  await expect(djViz).toHaveAttribute("data-step-index", "1");
+});

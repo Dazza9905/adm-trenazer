@@ -51,7 +51,7 @@ test("import a personalizácia zahŕňajú moduly Cvičenia 9", async ({ page })
     page.locator('[data-setting="personalization"][data-value="on"]'),
   ).toHaveAttribute("aria-pressed", "true");
   await page.locator(".settings-back").click();
-  // A draw at the end of the cumulative weights selects the last cv9 module.
+  // A draw at the end of the cumulative weights selects the last module (cv12 matching12).
   await page.evaluate(() => {
     const original = Math.random;
     Math.random = () => {
@@ -60,7 +60,7 @@ test("import a personalizácia zahŕňajú moduly Cvičenia 9", async ({ page })
     };
   });
   await page.locator("#new").click();
-  await expect(page.locator('[data-module="tsp9"]')).toHaveClass(/active/);
+  await expect(page.locator('[data-module="matching12"]')).toHaveClass(/active/);
   expect(
     await page.evaluate(
       () => JSON.parse(localStorage.getItem("adm-v1")).attempts,

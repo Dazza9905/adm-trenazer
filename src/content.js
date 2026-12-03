@@ -1,4 +1,7 @@
 import { cv9Modules, cv9Theory } from "./cv9.js";
+import { cv10Modules, cv10Theory } from "./cv10.js";
+import { cv11Modules, cv11Theory } from "./cv11.js";
+import { cv12Modules, cv12Theory } from "./cv12.js";
 export const presentations = [
   {
     id: "cv8",
@@ -65,6 +68,27 @@ presentations.push({
   subtitle: "Eulerizácia, Hamilton a TSP",
   source: "/Cv09_Blazek_prezentacia.pdf",
   modules: cv9Modules,
+});
+presentations.push({
+  id: "cv10",
+  title: "Cvičenie 10",
+  subtitle: "Digrafy, Dijkstra a kritická cesta",
+  source: "/cv10.pdf",
+  modules: cv10Modules,
+});
+presentations.push({
+  id: "cv11",
+  title: "Cvičenie 11",
+  subtitle: "Stromy, MST, DFS a BFS",
+  source: "/cv11.pdf",
+  modules: cv11Modules,
+});
+presentations.push({
+  id: "cv12",
+  title: "DÚ 10 & 11",
+  subtitle: "Toky v sieťach a párovanie",
+  source: "/du10-11.pdf",
+  modules: cv12Modules,
 });
 export const labels = {
   connected: "Súvislý (spojitý)",
@@ -174,4 +198,4 @@ Párne stupne zabezpečia, že sa pri budovaní cyklu nezasekneš v inom vrchole
 Nepoužívaj už prejdenú hranu. Na rozdiel od Fleuryho algoritmu tu nevyberáš podľa mostov: podstatné je **skladanie a vkladanie cyklov**.`,
 };
 
-Object.assign(theory, cv9Theory);
+Object.assign(theory, cv9Theory, cv10Theory, cv11Theory, cv12Theory);
